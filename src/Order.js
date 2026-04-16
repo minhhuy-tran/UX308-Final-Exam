@@ -4,29 +4,57 @@ export function handleInput(sInput) {
   return currentState(sInput);
 }
 
-export function clearInput(){
-  currentState = welcoming;  
+export function clearInput() {
+  currentState = welcoming;
 }
 
 function welcoming() {
   let aReturn = [];
-  currentState = reserving;
-  aReturn.push("Welcome to Rich's Acton Rapid Test.");
-  aReturn.push("Would you like to reserve a rapid test kit?");
+  currentState = askService;
+  aReturn.push("Welcome to Good Cuts!");
+  aReturn.push("Would you like a Buzz Cut or Regular Cut?");
   return aReturn;
 }
 
-function reserving(sInput) {
+function askService(sInput) {
   let aReturn = [];
-  currentState = welcoming
-  if (sInput.toLowerCase().startsWith('y')) {
-    aReturn.push(`Your rapid test is reserved`);
-    let d = new Date();
-    d.setMinutes(d.getMinutes() + 120);
-    aReturn.push(`Please pick it up at 123 Tidy St., Acton before ${d.toTimeString()}`);
+  currentState = welcoming;
+  if (sInput.toLowerCase().includes('buzz')) {
+    currentState = askWash;
+    aReturn.push("Buzz Cut it is!");
+    aReturn.push("Would you like to add a wash? (Yes / No)");
+  } else if (sInput.toLowerCase().includes('regular')) {
+    currentState = askWash;
+    aReturn.push("Regular Cut it is!");
+    aReturn.push("Would you like to add a wash? (Yes / No)");
   } else {
-    aReturn.push("Thanks for trying our reservation system");
-    aReturn.push("Maybe next time");
+    currentState = askService;
+    aReturn.push("Please choose Buzz Cut or Regular Cut.");
   }
+  return aReturn;
+}
+
+function askWash(sInput) {
+  let aReturn = [];
+  currentState = askShampoo;
+  if (sInput.toLowerCase().startsWith('y')) {
+    aReturn.push("Great, we'll add a wash!");
+  } else {
+    aReturn.push("No wash, got it!");
+  }
+  aReturn.push("Would you like to purchase a bottle of shampoo to take home? (Yes / No)");
+  return aReturn;
+}
+
+function askShampoo(sInput) {
+  let aReturn = [];
+  currentState = welcoming;
+  if (sInput.toLowerCase().startsWith('y')) {
+    aReturn.push("Great choice!");
+    aReturn.push("We'll have a bottle ready for you at checkout.");
+  } else {
+    aReturn.push("No problem!");
+  }
+  aReturn.push("See you at Good Cuts in 120 minutes!");
   return aReturn;
 }
